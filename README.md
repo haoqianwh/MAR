@@ -36,12 +36,9 @@ We propose **Multimodal Authority Routing (MAR)**, a white-box, **training-free*
 1. **Authority-Evidence Routing:** Using offline-calibrated hidden-state directions and thresholds, MAR computes prefill routing margins (execute-framing and visual/textual source evidence) and assigns each input to a `benign`, `suspicious`, or `high` route.
 2. **Route-Conditioned Source-Token K/V Weakening:** Benign inputs bypass intervention entirely to preserve standard multimodal utility. Only on non-benign routes does MAR apply bounded directional removal and scalar attenuation to visual and user-text (`source-token`) K/V cache entries across configured layers.
 
-<!-- Uncomment after uploading figures to assets/ -->
-<!--
 <p align="center">
   <img src="assets/framework.png" width="95%" alt="MAR Overview">
 </p>
--->
 
 ### Highlights
 
