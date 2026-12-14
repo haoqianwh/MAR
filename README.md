@@ -2,14 +2,27 @@
 
 # Multimodal Authority Routing for Inference-Time Jailbreak Defense
 
-**[Yuyu Guo](mailto:yuyuguo1994@gmail.com)<sup>2*</sup>, [Hao Wu](mailto:haoqian.wh@gmail.com)<sup>1,2*</sup>, Pengpeng Zeng<sup>1</sup>, [Hang Yu](mailto:hyu1@e.ntu.edu.sg)<sup>2†</sup>, [Jingkuan Song](mailto:jingkuan.song@gmail.com)<sup>1†</sup>**
+<p>
+  <strong>
+    <a href="mailto:yuyuguo1994@gmail.com">Yuyu Guo</a><sup>2*</sup>,
+    <a href="mailto:haoqian.wh@gmail.com">Hao Wu</a><sup>1,2*</sup>,
+    Pengpeng Zeng<sup>1</sup>,
+    <a href="mailto:hyu1@e.ntu.edu.sg">Hang Yu</a><sup>2&dagger;</sup>,
+    <a href="mailto:jingkuan.song@gmail.com">Jingkuan Song</a><sup>1&dagger;</sup>
+  </strong>
+</p>
 
-<sup>1</sup>Tongji University &nbsp;&nbsp; <sup>2</sup>Ant Group  
-<sup>*</sup>Equal contribution. This work was done when Hao Wu was a research intern at Ant Group. &nbsp;&nbsp; <sup>†</sup>Corresponding authors.
+<p>
+  <sup>1</sup>Tongji University &nbsp;&nbsp;&nbsp; <sup>2</sup>Ant Group<br>
+  <sup>*</sup>Equal contribution &nbsp;&nbsp;&nbsp; <sup>&dagger;</sup>Corresponding authors<br>
+  <sub>This work was done when Hao Wu was a research intern at Ant Group.</sub>
+</p>
 
-[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue.svg)](#citation)
-[![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg)](#citation)
-[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
+<p>
+  <a href="#citation"><img src="https://img.shields.io/badge/AAAI-2027-blue.svg" alt="AAAI 2027"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg" alt="arXiv"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
+</p>
 
 </div>
 
@@ -17,9 +30,11 @@
 
 ---
 
-## News & Release Plan
+## News
 
 - **[2026-12]** Our paper **"Multimodal Authority Routing for Inference-Time Jailbreak Defense"** has been accepted by **AAAI 2027**!
+
+### Release Plan
 - [x] Create official repository & release project overview.
 - [ ] Release arXiv preprint (link coming soon).
 - [ ] Release offline calibration scripts and frozen backbone profiles (`Qwen3-VL-8B`, `DeepSeek-VL2-Tiny`, `MiniGPT-4-7B`).
