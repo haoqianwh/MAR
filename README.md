@@ -4,11 +4,11 @@
 
 <p>
   <strong>
-    <a href="mailto:yuyuguo1994@gmail.com">Yuyu Guo</a><sup>2*</sup>,
-    <a href="mailto:haoqian.wh@gmail.com">Hao Wu</a><sup>1,2*</sup>,
+    Yuyu Guo<sup>2*</sup>,
+    Hao Wu<sup>1,2*</sup>,
     Pengpeng Zeng<sup>1</sup>,
-    <a href="mailto:hyu1@e.ntu.edu.sg">Hang Yu</a><sup>2&dagger;</sup>,
-    <a href="mailto:jingkuan.song@gmail.com">Jingkuan Song</a><sup>1&dagger;</sup>
+    Hang Yu<sup>2&dagger;</sup>,
+    Jingkuan Song<sup>1&dagger;</sup>
   </strong>
 </p>
 
