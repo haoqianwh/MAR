@@ -20,7 +20,7 @@
 
 <p>
   <a href="#citation"><img src="https://img.shields.io/badge/AAAI-2027-blue.svg" alt="AAAI 2027"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/pdf/2612.23209"><img src="https://img.shields.io/badge/arXiv-2612.23209-b31b1b.svg" alt="arXiv:2612.23209"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
 </p>
 
@@ -32,13 +32,14 @@
 
 ## News
 
+- **[2026-12]** Our paper is now available on [arXiv](https://arxiv.org/pdf/2612.23209)!
 - **[2026-12]** Our paper **"Multimodal Authority Routing for Inference-Time Jailbreak Defense"** has been accepted by **AAAI 2027**!
 
 ### Release Plan
+
 - [x] Create official repository & release project overview.
-- [ ] Release arXiv preprint (link coming soon).
-- [ ] Release offline calibration scripts and frozen backbone profiles (`Qwen3-VL-8B`, `DeepSeek-VL2-Tiny`, `MiniGPT-4-7B`).
-- [ ] Release MAR inference-time routing & K/V intervention code and evaluation scripts.
+- [x] Publish the [arXiv preprint](https://arxiv.org/pdf/2612.23209).
+- [ ] Release the MAR source code.
 
 ---
 
@@ -114,11 +115,14 @@ conda activate mar
 If you find this work helpful in your research, please consider citing our paper:
 
 ```bibtex
-@inproceedings{guo2027mar,
-  title     = {Multimodal Authority Routing for Inference-Time Jailbreak Defense},
-  author    = {Guo, Yuyu and Wu, Hao and Zeng, Pengpeng and Yu, Hang and Song, Jingkuan},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year      = {2027}
+@misc{guo2026mar,
+  title         = {Multimodal Authority Routing for Inference-Time Jailbreak Defense},
+  author        = {Guo, Yuyu and Wu, Hao and Zeng, Pengpeng and Yu, Hang and Song, Jingkuan},
+  year          = {2026},
+  eprint        = {2612.23209},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2612.23209}
 }
 ```
 
