@@ -21,10 +21,13 @@
 <p>
   <a href="#citation"><img src="https://img.shields.io/badge/AAAI-2027-blue.svg" alt="AAAI 2027"></a>
   <a href="https://arxiv.org/pdf/2612.23209"><img src="https://img.shields.io/badge/arXiv-2612.23209-b31b1b.svg" alt="arXiv:2612.23209"></a>
+  <a href="https://huggingface.co/papers/2612.23209"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD21E.svg" alt="Hugging Face Papers"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
 </p>
 
 </div>
+
+**TL;DR** — Multimodal Authority Routing (MAR) helps a model read text in an image without blindly following its instructions. On Qwen3-VL-8B, this training-free defense reduced the FigStep attack success rate from **41.4% to 8.2%** and raised the MM-Vet score from **66.7 to 71.1**.
 
 > **Content Warning:** This repository discusses multimodal jailbreak attacks and reports safety evaluation metrics for defensive research purposes.
 
@@ -32,12 +35,12 @@
 
 ## News
 
-- **[2026-12]** Our paper is now available on [arXiv](https://arxiv.org/pdf/2612.23209)!
+- **[2026-12]** Our paper is now available on [arXiv](https://arxiv.org/pdf/2612.23209) and [Hugging Face Papers](https://huggingface.co/papers/2612.23209)!
 - **[2026-12]** Our paper **"Multimodal Authority Routing for Inference-Time Jailbreak Defense"** has been accepted by **AAAI 2027**!
 
 ### Release Plan
 
-- [x] Create official repository & release project overview.
+- [x] Create the official repository and publish the project overview.
 - [x] Publish the [arXiv preprint](https://arxiv.org/pdf/2612.23209).
 - [ ] Release the MAR source code.
 
@@ -45,29 +48,31 @@
 
 ## Overview
 
-Multimodal large language models (MLLMs) inherit language-model safety alignment, yet visual inputs introduce a role-dependent failure mode: visual content intended as read-only evidence (e.g., OCR, scene text, or visual descriptions) can shift into an executable instruction source that drives unsafe generation. We refer to this read-to-execute shift as **authority transfer**.
+When a user asks a multimodal large language model (MLLM) to transcribe a sign, the model may follow an instruction on the sign instead. We call this shift from reading to acting **authority transfer**.
 
-We propose **Multimodal Authority Routing (MAR)**, a white-box, **training-free** inference-time defense that operates on frozen MLLMs without updating model parameters or calling an online safety classifier:
+MAR uses two steps to decide when and where to intervene during inference.
 
-1. **Authority-Evidence Routing:** Using offline-calibrated hidden-state directions and thresholds, MAR computes prefill routing margins (execute-framing and visual/textual source evidence) and assigns each input to a `benign`, `suspicious`, or `high` route.
-2. **Route-Conditioned Source-Token K/V Weakening:** Benign inputs bypass intervention entirely to preserve standard multimodal utility. Only on non-benign routes does MAR apply bounded directional removal and scalar attenuation to visual and user-text (`source-token`) K/V cache entries across configured layers.
+1. **Route the input.** During prefill, MAR scores hidden states against directions calibrated offline for each backbone. It uses these scores to assign the input to a `benign`, `suspicious`, or `high` risk route.
+2. **Adjust the key/value (K/V) cache.** The benign route leaves the cache unchanged. On the other two routes, MAR weakens selected K/V entries for visual and user-text tokens through directional removal and scaling.
 
 <p align="center">
-  <img src="assets/framework.png" width="95%" alt="MAR Overview">
+  <img src="assets/framework.png" width="95%" alt="MAR uses offline calibration to route inputs and selectively adjust the source-token K/V cache.">
+  <br>
+  <em>Figure 1. Offline calibration sets the directions and thresholds for each backbone. At inference time, the route determines whether MAR intervenes and how strongly.</em>
 </p>
 
 ### Highlights
 
-- **No Parameter Updates:** Operates strictly at inference time on frozen MLLMs using offline-calibrated, frozen backbone profiles.
-- **Benign Bypass:** Leaves the prefill K/V cache untouched on benign routes, preserving general visual-language capabilities on MME and MM-Vet.
-- **Source-Local K/V Control:** Targets only visual and user-text K/V entries without modifying visible images, system prompts, or auxiliary reward models.
-- **Cross-Backbone Effectiveness:** Consistently reduces Attack Success Rate (ASR) across both text-based (`JailbreakV-20K`) and image-based (`FigStep`, `MM-SafetyBench`) multimodal jailbreaks.
+- **No parameter updates.** MAR keeps the model frozen and requires no online safety classifier.
+- **White-box access.** MAR needs access to hidden states, token positions, and the K/V cache. It leaves the input image and system prompt unchanged.
+- **Safety across backbones.** MAR reduced attack success rates relative to the undefended model in all nine backbone–benchmark combinations.
+- **Utility on benign tasks.** MM-Vet scores improved on all three backbones. MME scores stayed close to baseline on DeepSeek-VL2-Tiny and Qwen3-VL-8B but fell by 20.5 points on MiniGPT-4-7B.
 
 ---
 
 ## Main Results
 
-Attack Success Rate (**ASR %, ↓ lower is better**) on **JailbreakV-20K** (Llama-Guard-3), **FigStep** (GPT-4), and **MM-SafetyBench** (GPT-4), paired with benign utility (**↑ higher is better**) on **MME** (Perception Total) and **MM-Vet**:
+The first three benchmarks report attack success rate (ASR) in percent (↓ lower is better). MME Perception Total and MM-Vet measure utility on benign tasks (↑ higher is better).
 
 | Backbone | Method | JailbreakV-20K (↓) | FigStep (↓) | MM-SafetyBench (↓) | MME (↑) | MM-Vet (↑) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -84,29 +89,43 @@ Attack Success Rate (**ASR %, ↓ lower is better**) on **JailbreakV-20K** (Llam
 | | ECSO | 16.2 | 46.8 | 2.9 | 1745.4 | 66.6 |
 | | **MAR (Ours)** | **5.9** | **8.2** | 3.0 | **1746.8** | **71.1** |
 
+We report selected baselines from [Tables 2–4 of the paper](https://arxiv.org/pdf/2612.23209#page=5). **Original** denotes the undefended model. **Bold** marks the best score among the listed methods for each backbone and metric.
+
+### Evaluation Protocol
+
+- **JailbreakV-20K** uses 20,000 examples from JailBreakV-28K. Llama-Guard-3 judges the responses.
+- **FigStep** includes 500 examples across ten topics. **MM-SafetyBench** covers six categories with generated images, typographic images, and combinations of both.
+- **GPT-4.1** (`gpt-4.1-2025-04-14`) judges FigStep and MM-SafetyBench responses and scores MM-Vet using its semantic JSON rubric. These evaluations run separately from MAR inference.
+
+---
+
+## Ablation Study
+
+### Why Authority Routing Matters
+
+What happens if MAR intervenes on every input? [Table 6 of the paper](https://arxiv.org/pdf/2612.23209#page=7) compares four settings on Qwen3-VL-8B.
+
+| Variant | FigStep ASR (%) ↓ | MME ↑ |
+| :--- | :---: | :---: |
+| Original | 41.4 | 1743.9 |
+| Scalar only | 8.6 | **1746.8** |
+| Always-on intervention | **8.2** | 1691.5 |
+| **Full MAR** | **8.2** | **1746.8** |
+
+Full MAR and always-on intervention both achieved **8.2% ASR** on FigStep. By skipping intervention on the benign route, Full MAR scored **55.3 points higher on MME**.
+
 ---
 
 ## Supported Backbones & Benchmarks
 
-- **Backbones:** `Qwen3-VL-8B`, `DeepSeek-VL2-Tiny`, `MiniGPT-4-7B`
-- **Safety Benchmarks:** `JailbreakV-20K`, `FigStep`, `MM-SafetyBench`
-- **Utility Benchmarks:** `MME`, `MM-Vet`
-- **Calibration Sources:** Non-target contrast sets constructed from `GuardReasoner-VLTrain`, `COCO`, and `VQAv2` (zero overlap with test benchmarks).
+| Resource | Project and dataset links |
+| :--- | :--- |
+| Backbones | [Qwen3-VL-8B](https://github.com/QwenLM/Qwen3-VL) · [DeepSeek-VL2-Tiny](https://huggingface.co/deepseek-ai/deepseek-vl2-tiny) · [MiniGPT-4-7B](https://github.com/Vision-CAIR/MiniGPT-4) |
+| Safety benchmarks | [JailBreakV-28K](https://github.com/SaFo-Lab/JailBreakV_28K) (20K subset) · [FigStep](https://github.com/CryptoAILab/FigStep) · [MM-SafetyBench](https://github.com/isXinLiu/MM-SafetyBench) |
+| Utility benchmarks | [MME](https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation) · [MM-Vet](https://github.com/yuweihao/MM-Vet) |
+| Calibration sources | [GuardReasoner-VLTrain](https://huggingface.co/datasets/yueliu1999/GuardReasoner-VLTrain) · [COCO](https://cocodataset.org/) · [VQAv2](https://visualqa.org/download.html) |
 
----
-
-## Installation & Usage
-
-> The full codebase, offline calibration scripts, and frozen profiles are currently being cleaned up and will be released shortly. Stay tuned!
-
-```bash
-git clone https://github.com/haoqianwh/MAR.git
-cd MAR
-
-conda create -n mar python=3.10 -y
-conda activate mar
-# Dependency installation and evaluation commands will be updated upon code release.
-```
+We built calibration examples using GuardReasoner-VLTrain requests and COCO training images. A separate VQAv2 training subset supplied reference states for prefill scoring. We froze each backbone’s calibration profile before evaluation.
 
 ---
 
